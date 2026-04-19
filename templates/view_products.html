@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Products</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F9D94A);
+            font-family: 'Poppins', sans-serif;
+            padding: 25px;
+        }
+        .back-btn {
+            text-decoration: none;
+            color: black;
+            padding: 8px 18px;
+            border-radius: 25px;
+            background: #e7f5f5;
+        }
+        .filter-box {
+            background: #dae6e6;
+            padding: 12px;
+            border-radius: 18px;
+        }
+        .product-card {
+            background: #e7f5f5;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+        }
+        .category-badge {
+            background: violet;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+        .form-control, .form-select {
+            border-radius: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Available Products</h4>
+    <a href="{{ url_for('user_dashboard') }}" class="back-btn">Back To Dashboard</a>
+</div>
+
+<!-- SEARCH & FILTER -->
+<form method="get" class="filter-box mb-4">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <input
+                type="text"
+                name="search"
+                value="{{ search or '' }}"
+                class="form-control"
+                placeholder="Search product name">
+        </div>
+
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                {% for c in categories %}
+                    <option value="{{ c[0] }}"
+                        {% if selected_category == c[0] %}selected{% endif %}>
+                        {{ c[0] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-dark w-100">Filter</button>
+        </div>
+    </div>
+</form>
+
+<!-- PRODUCTS -->
+<div class="row g-4">
+    {% for id, name, category, price, stock in products %}
+    <div class="col-md-4">
+        <div class="product-card">
+            <span class="category-badge">{{ category }}</span>
+            <h5 class="mt-3">{{ name }}</h5>
+            <p>Price: ₹{{ price }}</p>
+            <p>Stock: {{ stock }}</p>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12 text-center">
+        <p>No products found.</p>
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Report</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Poppins', sans-serif;
+        }
+        .card {
+            border-radius: 12px;
+        }
+        .title {
+            font-weight: 600;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow p-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="title mb-0">📊 Sales Report</h4>
+            <a href="{{ url_for('export_sales_pdf') }}" class="btn btn-danger">
+                📄 Export PDF
+            </a>
+        </div>
+
+        <!-- Filter -->
+        <form method="POST" class="row g-3 mb-4">
+            <div class="col-md-4">
+                <label class="form-label">From Date</label>
+                <input type="date" name="from_date" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">To Date</label>
+                <input type="date" name="to_date" class="form-control" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button class="btn btn-primary w-100">
+                    Filter Report
+                </button>
+            </div>
+        </form>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price (₹)</th>
+                        <th>Total (₹)</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                {% if sales %}
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale[0] }}</td>
+                        <td>{{ sale[1] }}</td>
+                        <td>{{ "%.2f"|format(sale[2]) }}</td>
+                        <td><strong>{{ "%.2f"|format(sale[3]) }}</strong></td>
+                        <td>
+                            {{ sale[4].strftime('%d-%m-%Y') if sale[4] }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-muted">
+                            No sales data found
+                        </td>
+                    </tr>
+                {% endif %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total -->
+        <h5 class="text-end mt-4">
+            💰 Total Sales :
+            <strong class="text-success">
+                ₹ {{ "%.2f"|format(total_sales) }}
+            </strong>
+        </h5>
+
+    </div>
+</div>
+
+</body>
+</html>
